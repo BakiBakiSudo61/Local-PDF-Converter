@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF変換ツール</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">PDF変換ツール</h1>
+                <div class="header-actions">
+                    <button class="btn btn--outline btn--sm" id="darkModeToggle" title="ダークモード切り替え">
+                        🌓
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="main-content">
+            <div class="content-grid">
+                <!-- ドロップゾーン -->
+                <div class="drop-zone-container">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-content">
+                            <div class="drop-icon">📄</div>
+                            <h2>ファイルをドラッグ&ドロップ</h2>
+                            <p>または<button class="file-select-btn" id="fileSelectBtn">ファイルを選択</button></p>
+                            <div class="supported-formats">
+                                対応形式: JPG, PNG, HTML, TXT
+                            </div>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept=".jpg,.jpeg,.png,.html,.txt" hidden>
+                    </div>
+
+                    <!-- ファイルリスト -->
+                    <div class="file-list" id="fileList" style="display: none;">
+                        <h3>選択されたファイル</h3>
+                        <div class="file-items" id="fileItems"></div>
+                        <button class="btn btn--secondary btn--sm" id="clearFiles">すべてクリア</button>
+                    </div>
+                </div>
+
+                <!-- 設定パネル -->
+                <div class="settings-panel">
+                    <h3>PDF設定</h3>
+                    
+                    <div class="setting-group">
+                        <label class="form-label">用紙サイズ</label>
+                        <select class="form-control" id="paperSize">
+                            <option value="A4">A4 (210 x 297 mm)</option>
+                            <option value="A3">A3 (297 x 420 mm)</option>
+                            <option value="A5">A5 (148 x 210 mm)</option>
+                            <option value="B4">B4 (250 x 353 mm)</option>
+                            <option value="B5">B5 (176 x 250 mm)</option>
+                            <option value="Letter">Letter (215.9 x 279.4 mm)</option>
+                            <option value="Legal">Legal (215.9 x 355.6 mm)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="form-label">向き</label>
+                        <div class="orientation-toggle">
+                            <button class="orientation-btn active" data-orientation="portrait">📄 縦</button>
+                            <button class="orientation-btn" data-orientation="landscape">📄 横</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="form-label">マージン: <span id="marginValue">10</span>mm</label>
+                        <input type="range" class="margin-slider" id="marginSlider" min="0" max="25" value="10" step="5">
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="form-label">品質</label>
+                        <select class="form-control" id="quality">
+                            <option value="0.95">高品質</option>
+                            <option value="0.85" selected>標準</option>
+                            <option value="0.7">圧縮</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label class="form-label">ファイル名</label>
+                        <input type="text" class="form-control" id="fileName" value="converted-document" placeholder="ファイル名を入力">
+                    </div>
+
+                    <!-- 変換ボタン -->
+                    <div class="conversion-section">
+                        <button class="btn btn--primary btn--full-width" id="convertBtn" disabled>
+                            PDF変換
+                        </button>
+                        <div class="progress-container" id="progressContainer" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-text" id="progressText">変換中...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- プレビューエリア -->
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <h3>プレビュー</h3>
+                <div class="preview-container" id="previewContainer">
+                    <!-- プレビュー内容がここに動的に追加される -->
+                </div>
+            </div>
+        </main>
+
+        <!-- モーダル -->
+        <div class="modal hidden" id="successModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>変換完了</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>PDFファイルが正常に変換されました。</p>
+                    <button class="btn btn--primary" id="downloadBtn">ダウンロード</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
